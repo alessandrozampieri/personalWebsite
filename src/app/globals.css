@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Usiamo il tuo grigio morbidissimo invece del bianco puro */
+  --background: #f9fafb; 
+  /* Un nero-zinco scuro, meno aggressivo del nero puro */
+  --foreground: #18181b; 
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Definiamo il colore "soft" anche per usarlo come classe tailwind */
+  --color-soft-100: #f3f4f6;
+  --color-soft-200: #e5e7eb;
 }
 
+/* Se vuoi mantenere il dark mode, usiamo grigi molto scuri, 
+   ma per ora focalizziamoci sul light mode che ti piaceva 
+*/
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b; /* Zinco molto scuro */
+    --foreground: #fafafa;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Rimuoviamo Arial e usiamo i font di sistema più moderni */
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Il tocco segreto di Steve Kinney per font professionali */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
