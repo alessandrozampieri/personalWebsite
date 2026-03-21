@@ -1,65 +1,95 @@
 import Image from "next/image";
+import { Linkedin, Github, Code2, Sparkles } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="py-8 md:py-16">
+      <div className="grid md:grid-cols-2 gap-12 items-stretch">
+
+        {/* ── Colonna Sinistra: Testo e CTA ── */}
+        <header className="space-y-6">
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-zinc-950 leading-none">
+            <span className="relative inline-block">
+              Helping
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 249 22"
+                fill="currentColor"
+                className="absolute left-0 top-2/3 h-[0.6em] w-full"
+                style={{ fill: "rgba(186, 230, 253, 0.75)" }}
+                aria-hidden="true"
+              >
+                <path d="M247.564 18.5807C241.772 13.3568 232.473 12.7526 225.225 11.4427C217.124 9.97395 208.996 8.57031 200.846 7.46093C186.542 5.51302 172.169 4.08854 157.79 3.01562C126.033 0.645827 94.0929 0.0338481 62.3387 2.36979C42.1785 3.85416 22.008 5.90885 2.32917 10.8463C-0.0155171 11.4349 0.207047 14.6719 2.6889 14.7083C22.0261 14.9896 41.3866 12.6406 60.7109 11.8568C79.9471 11.0807 99.2274 10.6719 118.484 10.9557C142.604 11.3125 166.719 12.8333 190.722 15.5156C199.956 16.5469 209.195 17.6016 218.411 18.8255C227.864 20.0807 237.259 22 246.767 20.7422C247.709 20.6198 248.426 19.3568 247.564 18.5807Z" />
+              </svg>
+            </span>{" "}
+            businesses <br />
+            turn their ideas <br />
+            into reality 
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-lg text-zinc-500 max-w-lg leading-relaxed">
+            Sono un appassionato di sviluppo, imprenditoria e tecnologia.
+            Ho lavorato con decine di startup per trasformare le loro idee
+            in prodotti digitali concreti e scalabili.
           </p>
+
+          {/* CTA e Social */}
+          <div className="flex items-center gap-4 pt-4 flex-wrap">
+            <button
+              className="bg-zinc-950 text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-zinc-800 transition-colors"
+              aria-label="Prenota una chiamata con me"
+            >
+              Book a call with me
+            </button>
+
+            {/* Pulsanti social circolari */}
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="w-11 h-11 flex items-center justify-center rounded-full border border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-colors"
+            >
+              <Linkedin size={16} strokeWidth={1.5} />
+            </a>
+            <a
+              href="#"
+              aria-label="GitHub"
+              className="w-11 h-11 flex items-center justify-center rounded-full border border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:border-zinc-400 transition-colors"
+            >
+              <Github size={16} strokeWidth={1.5} />
+            </a>
+          </div>
+        </header>
+
+        {/* ── Colonna Destra: Immagine hero ── */}
+        <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_40px_-12px_rgba(0,0,0,0.25)]">
+
+          {/* Badge fluttuante — in alto a sinistra */}
+          <div className="absolute top-5 left-5 z-20 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-zinc-100">
+            <Code2 size={14} className="text-zinc-500" strokeWidth={1.5} />
+            <span className="text-xs font-semibold text-zinc-700 whitespace-nowrap">
+              30 years of experience
+            </span>
+          </div>
+
+          {/* Badge fluttuante — in basso a destra */}
+          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-zinc-100">
+            <Sparkles size={14} className="text-zinc-500" strokeWidth={1.5} />
+            <span className="text-xs font-semibold text-zinc-700 whitespace-nowrap">
+              5 years of experience
+            </span>
+          </div>
+
+          {/* Immagine — riempie tutta l'altezza della colonna sinistra */}
+          <Image
+            src="/developer-ai-2.png"
+            alt="Developer con circuiti AI"
+            width={1280}
+            height={854}
+            className="w-full h-full object-cover"
+            priority
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
