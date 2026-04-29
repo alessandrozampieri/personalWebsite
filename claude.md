@@ -1,52 +1,120 @@
-CLAUDE.md - Personal Portfolio "Craftsman Edition"
+# CLAUDE.md
 
-1. Project Overview
-Sito web personale e portfolio professionale.
-Obiettivo: Estetica minimale (stile Jane/Apple), tipografia eccelsa, caricamento istantaneo e gestione contenuti tramite Markdown.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-2. Tech Stack & Libraries
-Framework: Next.js 14+ (App Router) + TypeScript.
+## 1. Project Overview
 
-Styling: Tailwind CSS (Focus su spaziature e gerarchia tipografica).
+Sito web personale e portfolio professionale. Estetica minimale (stile Jane/Apple), tipografia eccelsa, caricamento istantaneo e gestione contenuti tramite Markdown.
 
-Icons: lucide-react (Stile sottile, spessore 1.5px).
+## 2. Tech Stack
 
-Animations: framer-motion (Micro-interazioni fluide al caricamento).
+- **Framework**: Next.js 16+ (App Router) + TypeScript 5
+- **Styling**: Tailwind CSS 4 with PostCSS
+- **Icons**: lucide-react (peso 1.5px)
+- **Animations**: framer-motion per micro-interazioni
+- **React**: React 19 con React Compiler babel plugin
+- **Deployment**: Vercel
+- **Linting**: ESLint 9
 
-Content: Markdown/MDX per post e progetti (struttura file locale).
+## 3. Development Workflow
 
-Deployment: Vercel.
+### Setup & Installation
+```bash
+npm install              # Installa le dipendenze
+npm run dev             # Dev server (localhost:3000)
+npm run build           # Build per produzione
+npm start               # Esegui il build di produzione
+npm run lint            # Esegui ESLint su tutti i file
+```
 
-3. Architecture & Design Patterns
-Directory Structure: Organizzare per src/components/ui (elementi base) e src/components/sections (Hero, Projects, Blog).
+### Path Aliases
+L'alias `@/*` punta a `./src/*`. Usalo sempre per importi: `import Logo from "@/components/ui/Logo"`
 
-Content Management: I progetti devono essere definiti in file .md separati. Creare un utility src/lib/projects.ts per leggere e ordinare i file.
+### TypeScript
+Strict mode è abilitato. I componenti Client devono avere `"use client"` in cima al file.
 
-Image Optimization: Usare sempre next/image con placeholder "blur" per evitare layout shift.
+## 4. Directory Structure
 
-Typography First: La gerarchia visiva deve essere guidata dalla dimensione e dal peso del font, non da bordi o colori accesi.
+```
+src/
+├── app/
+│   ├── layout.tsx                # Root layout con Navbar e Footer
+│   ├── globals.css               # Tailwind + variabili globali
+│   ├── favicon.ico
+│   └── (pages)/                  # Route group (non aggiunge al path)
+│       ├── page.tsx              # Home (/)
+│       ├── chi-sono/
+│       │   └── page.tsx          # /chi-sono
+│       ├── lavori/
+│       │   └── page.tsx          # /lavori
+│       ├── blog/
+│       │   ├── page.tsx          # /blog (lista post)
+│       │   └── [slug]/
+│       │       └── page.tsx      # /blog/[slug]
+│       └── contatti/
+│           └── page.tsx          # /contatti
+├── components/
+│   ├── ui/                       # Componenti atomici (Button, Logo, etc)
+│   └── sections/                 # Componenti di pagina (Navbar, Hero, Footer, etc)
+└── lib/
+    └── projects.ts               # Utility per lettura file .md/progetti
+```
 
-4. UI/UX Rules (Inspired by Meteo Pro & Jane)
-Palette: Sfondo soft-50 (#f9fafb), testo principale zinc-900, testo secondario zinc-500.
+I **contenuti** (progetti, blog post) vanno in file .md separati nella cartella `content/` (da creare se non esiste). Lo utility `src/lib/projects.ts` dovrà leggere e ordinare questi file.
 
-Borders & Shadows: Bordi sottili border-zinc-100 e ombre quasi impercettibili (shadow-sm).
+**Nota**: La cartella `(pages)` è un **route group** di Next.js (parentesi tonde). Non aggiunge nulla al path delle rotte. È usata solo per organizzare semanticamente le pagine dell'app.
 
-Layout: Contenitore principale limitato a max-w-3xl o max-w-2xl per una leggibilità da editoriale.
+## 5. Component Patterns
 
-Transitions: Ogni navigazione tra pagine deve avere un fade-in leggero (0.3s).
+### Client Components
+Usa `"use client"` solo quando necessario (interazioni, state, hooks come `usePathname`). Esempi: Navbar, forme interattive.
 
-5. Development Commands
-npx create-next-app@latest . (Setup iniziale se cartella vuota).
+### Framer Motion
+Micro-transizioni al caricamento:
+```tsx
+<motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} />
+```
 
-npm install framer-motion lucide-react clsx tailwind-merge (Utility fondamentali).
+### next/image
+Sempre con `placeholder="blur"` e `priority` se above-the-fold per evitare layout shift.
 
-npm run dev (Sviluppo locale).
+### Accessibility
+- Link attivi in navbar: aria-current="page"
+- Bottoni: aria-label se l'etichetta non è testuale
+- Nav: aria-label="Navigazione principale"
+- Lista: role="list" / role="listitem"
 
-6. AI Instructions (Steve Kinney Method)
-Plan First: Ogni nuova sezione deve essere preceduta da una fase di "Vibing/Planning" in cui Cursor descrive la struttura dei componenti.
+## 6. UI/UX Rules
 
-Component Purity: I componenti UI devono essere il più possibile atomici. Se una sezione diventa complessa, scomponila.
+**Palette**: Sfondo zinc-50 (#f9fafb), testo principale zinc-900, testo secondario zinc-500.
 
-Context Preservation: Non inquinare la memoria dell'agente. Se si lavora sul Blog, non caricare i file del componente Projects a meno che non sia necessario.
+**Borders & Shadows**: Bordi sottili (`border-zinc-100`) e ombre quasi impercettibili (`shadow-sm`).
 
-Accessibility: Assicurarsi che ogni elemento interattivo sia accessibile da tastiera e abbia i tag ARIA corretti.
+**Layout**: Contenitore principale con `max-w-5xl` o `max-w-3xl` per leggibilità editoriale. La navbar è in `layout.tsx`, contenuto principale in `<main>`.
+
+**Tipografia**: Gerarchia visiva guidata da dimensione e peso, non da bordi o colori accesi. Inter è il font di default.
+
+**Transizioni**: Fade-in a 0.3s con `framer-motion` su caricamento pagine.
+
+## 7. Content Management
+
+I file markdown per progetti e blog post vanno organizzati come:
+```
+content/
+├── projects/
+│   ├── project-1.md
+│   └── project-2.md
+└── blog/
+    ├── post-1.md
+    └── post-2.md
+```
+
+Ogni file deve contenere frontmatter YAML con metadati (titolo, data, descrizione). L'utility `src/lib/projects.ts` dovrà parsare questi file per generare pagine e listati.
+
+## 8. AI Instructions (Steve Kinney Method)
+
+- **Plan First**: Ogni nuova sezione deve essere preceduta da una fase di "Planning" che descrive la struttura dei componenti.
+- **Component Purity**: Componenti UI atomici e riutilizzabili. Se diventa complessa, scomponi.
+- **Context Preservation**: Carica solo i file necessari per il task corrente.
+- **Accessibility**: Ogni elemento interattivo deve essere accessibile da tastiera e avere tag ARIA corretti.
+- **No over-engineering**: Non aggiungere feature o config che non sono richieste. Mantieni il progetto semplice e focussato.

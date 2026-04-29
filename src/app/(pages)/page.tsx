@@ -1,14 +1,15 @@
 import Image from "next/image";
 import { Linkedin, Github, Code2, Sparkles } from "lucide-react";
+import CVSection from "@/components/sections/CVSection";
 
 export default function Home() {
   return (
-    <main className="py-8 md:py-16">
-      <div className="grid md:grid-cols-2 gap-12 items-stretch">
+    <div className="space-y-16 sm:space-y-20 md:space-y-24">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 md:gap-12 items-stretch">
 
         {/* ── Colonna Sinistra: Testo e CTA ── */}
-        <header className="space-y-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-zinc-950 leading-none">
+        <header className="space-y-4 sm:space-y-5 md:space-y-6 flex flex-col justify-center">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter text-zinc-950 leading-none">
             <span className="relative inline-block">
               Helping
               <svg
@@ -27,16 +28,16 @@ export default function Home() {
             into reality 
           </h1>
 
-          <p className="text-lg text-zinc-500 max-w-lg leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-500 max-w-lg leading-relaxed">
             Sono un appassionato di sviluppo, imprenditoria e tecnologia.
             Ho lavorato con decine di startup per trasformare le loro idee
             in prodotti digitali concreti e scalabili.
           </p>
 
           {/* CTA e Social */}
-          <div className="flex items-center gap-4 pt-4 flex-wrap">
+          <div className="flex items-center gap-3 sm:gap-4 pt-4 flex-wrap">
             <button
-              className="bg-zinc-950 text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-zinc-800 transition-colors"
+              className="w-full sm:w-auto bg-zinc-950 text-white px-6 py-3 rounded-full font-semibold text-sm hover:bg-zinc-800 transition-colors"
               aria-label="Prenota una chiamata con me"
             >
               Book a call with me
@@ -61,7 +62,7 @@ export default function Home() {
         </header>
 
         {/* ── Colonna Destra: Immagine hero ── */}
-        <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_40px_-12px_rgba(0,0,0,0.25)]">
+        <div className="max-h-80 sm:max-h-96 md:max-h-none relative rounded-3xl overflow-hidden shadow-[0_20px_40px_-12px_rgba(0,0,0,0.25)]">
 
           {/* Badge fluttuante — in alto a sinistra */}
           <div className="absolute top-5 left-5 z-20 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm border border-zinc-100">
@@ -90,6 +91,8 @@ export default function Home() {
           />
         </div>
       </div>
-    </main>
+
+      <CVSection />
+    </div>
   );
 }

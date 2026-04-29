@@ -31,12 +31,12 @@ export default function RootLayout({
           - min-h-screen: fa sì che la pagina prenda almeno tutta l'altezza dello schermo
           - flex flex-col: ci aiuterà a spingere il footer in basso in futuro
         */
-        className={`${inter.variable} antialiased max-w-5xl mx-auto px-6 min-h-screen flex flex-col`}
+        className={`${inter.variable} antialiased max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col`}
       >
         <Navbar />
         
         {/* main contiene il contenuto della pagina vera e propria, che occuperà lo spazio rimanente (flex-1) */}
-        <main className="flex-1 py-12">
+        <main className="flex-1 py-8 sm:py-10 md:py-12 lg:py-16">
           {children}
         </main>
         

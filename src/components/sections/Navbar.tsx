@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
+import MobileNav from "@/components/sections/MobileNav";
 
 const NAV_LINKS = [
   { label: "Home",      href: "/" },
@@ -15,6 +18,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <motion.header
@@ -36,34 +40,50 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        {/* Destra — Link */}
-        <ul className="flex items-center gap-8" role="list">
-          {NAV_LINKS.map(({ label, href }) => {
-            const isActive = pathname === href;
-            return (
-              <li key={href} className="group">
-                <Link
-                  href={href}
-                  className={`relative whitespace-nowrap text-[15px] transition-colors duration-200 ${
-                    isActive
-                      ? "text-zinc-900 font-semibold"
-                      : "text-zinc-600 font-medium hover:text-zinc-900"
-                  }`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {label}
-                  <span
-                    className={`absolute -bottom-1.5 left-0 h-px bg-zinc-900 transition-all duration-200 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
+        {/* Destra — Hamburger (mobile) + Link (desktop) */}
+        <div className="flex items-center gap-6">
+          {/* Hamburger button — visibile solo su mobile (md:hidden) */}
+          <button
+            className="md:hidden p-2 text-zinc-900 hover:text-zinc-600 transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+          {/* Nav desktop — nascosta su mobile (hidden md:flex) */}
+          <ul className="hidden md:flex items-center gap-8" role="list">
+            {NAV_LINKS.map(({ label, href }) => {
+              const isActive = pathname === href;
+              return (
+                <li key={href} className="group">
+                  <Link
+                    href={href}
+                    className={`relative whitespace-nowrap text-[15px] transition-colors duration-200 ${
+                      isActive
+                        ? "text-zinc-900 font-semibold"
+                        : "text-zinc-600 font-medium hover:text-zinc-900"
                     }`}
-                  />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {label}
+                    <span
+                      className={`absolute -bottom-1.5 left-0 h-px bg-zinc-900 transition-all duration-200 ${
+                        isActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
       </nav>
+
+      {/* Mobile nav drawer */}
+      <MobileNav isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </motion.header>
   );
 }
